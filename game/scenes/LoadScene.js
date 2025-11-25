@@ -115,6 +115,13 @@ export default class LoadScene extends Phaser.Scene {
         animations.forEach(anim => {
             if (this.anims.exists(anim.name)) return;
             
+            // Check if the texture exists before creating animation
+            const firstFrame = anim.frames[0];
+            if (!firstFrame || !this.textures.exists(firstFrame.key)) {
+                console.log(`Skipping animation "${anim.name}" - texture "${firstFrame?.key}" not found`);
+                return;
+            }
+            
             const frames = anim.frames.map(f => ({
                 key: f.key,
                 frame: f.frameIndex

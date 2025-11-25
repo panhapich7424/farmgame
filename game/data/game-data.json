@@ -21,49 +21,8 @@
       }
     }
   },
-  "assets": [
-    {
-      "name": "player",
-      "type": "spritesheet",
-      "url": "",
-      "width": 96,
-      "height": 128,
-      "rows": 4,
-      "cols": 3
-    }
-  ],
-  "animations": [
-    {
-      "name": "idle_down",
-      "frames": [
-        {
-          "key": "player",
-          "frameIndex": 0
-        }
-      ],
-      "frameDuration": 0.12,
-      "loop": true
-    },
-    {
-      "name": "walk_down",
-      "frames": [
-        {
-          "key": "player",
-          "frameIndex": 0
-        },
-        {
-          "key": "player",
-          "frameIndex": 1
-        },
-        {
-          "key": "player",
-          "frameIndex": 2
-        }
-      ],
-      "frameDuration": 0.12,
-      "loop": true
-    }
-  ],
+  "assets": [],
+  "animations": [],
   "crops": {
     "turnip": {
       "name": "Turnip",
