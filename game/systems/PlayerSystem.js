@@ -23,23 +23,36 @@ export default class PlayerSystem {
         // Create player as physics sprite (or rectangle if no sprite)
         if (this.scene.textures.exists('player')) {
             this.player = this.scene.physics.add.sprite(x, y, 'player');
+            this.player.setCollideWorldBounds(true);
+            this.player.body.setSize(28, 28);
         } else {
-            // Placeholder rectangle
-            this.player = this.scene.add.rectangle(x, y, 32, 32, 0xffd700);
-            this.scene.physics.add.existing(this.player);
+            // Placeholder - create as sprite with graphics
+            this.player = this.scene.physics.add.sprite(x, y, null);
+            this.player.setDisplaySize(32, 32);
+            this.player.setCollideWorldBounds(true);
+            
+            // Add visual representation
+            const graphics = this.scene.add.graphics();
+            graphics.fillStyle(0xffd700, 1);
+            graphics.fillRect(-16, -16, 32, 32);
+            graphics.generateTexture('playerPlaceholder', 32, 32);
+            graphics.destroy();
+            
+            this.player.setTexture('playerPlaceholder');
+            
+            // Add emoji overlay
             this.playerEmoji = this.scene.add.text(x, y, '🧑', {
                 fontSize: '28px'
-            }).setOrigin(0.5);
+            }).setOrigin(0.5).setDepth(10);
         }
-        
-        this.player.setCollideWorldBounds(true);
-        this.player.body.setSize(28, 28);
         
         // Set speed
         this.speed = this.gameData.player.speed;
     }
 
     update(delta) {
+        if (!this.player || !this.player.body) return;
+        
         const movement = this.scene.inputSystem.getMovementVector();
         
         // Apply movement

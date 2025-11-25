@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: farming-rpg-phaser
+    env: static
+    buildCommand: echo "No build needed"
+    staticPublishPath: ./game
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
