@@ -1,0 +1,240 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: #2c3e50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #fff;
+}
+
+#game-container {
+    position: relative;
+    width: 800px;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+#title-screen {
+    text-align: center;
+    padding: 50px;
+    background: #34495e;
+    border-radius: 10px;
+}
+
+#title-screen h1 {
+    font-size: 48px;
+    margin-bottom: 40px;
+    color: #f39c12;
+}
+
+.menu-buttons button {
+    display: block;
+    width: 200px;
+    margin: 15px auto;
+    padding: 15px;
+    font-size: 18px;
+    font-family: inherit;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.menu-buttons button:hover {
+    background: #229954;
+}
+
+.menu-buttons button:disabled {
+    background: #7f8c8d;
+    cursor: not-allowed;
+}
+
+#game-screen {
+    background: #34495e;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+#hud {
+    background: rgba(0,0,0,0.7);
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.hud-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+#game-canvas {
+    display: block;
+    background: #000;
+    border: 2px solid #000;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+#ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.dialogue-box {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    background: rgba(0,0,0,0.9);
+    border: 3px solid #fff;
+    border-radius: 10px;
+    padding: 20px;
+    pointer-events: all;
+}
+
+.dialogue-portrait {
+    width: 64px;
+    height: 64px;
+    background: #555;
+    border: 2px solid #fff;
+    float: left;
+    margin-right: 15px;
+    font-size: 40px;
+    text-align: center;
+    line-height: 64px;
+}
+
+.dialogue-text {
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 60px;
+}
+
+.dialogue-continue {
+    text-align: right;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #aaa;
+}
+
+.shop-ui, .inventory-ui, .menu-ui {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    background: rgba(0,0,0,0.95);
+    border: 3px solid #fff;
+    border-radius: 10px;
+    padding: 20px;
+    pointer-events: all;
+}
+
+.ui-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #f39c12;
+}
+
+.ui-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #e74c3c;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.shop-items, .inventory-items {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    margin: 5px 0;
+    background: rgba(255,255,255,0.1);
+    border-radius: 5px;
+}
+
+.item-info {
+    flex: 1;
+}
+
+.item-name {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.item-desc {
+    font-size: 12px;
+    color: #aaa;
+}
+
+.item-actions button {
+    margin-left: 5px;
+    padding: 5px 15px;
+    background: #27ae60;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 3px;
+    font-family: inherit;
+}
+
+.item-actions button:hover {
+    background: #229954;
+}
+
+.item-actions button:disabled {
+    background: #7f8c8d;
+    cursor: not-allowed;
+}
+
+.notification {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.9);
+    border: 2px solid #f39c12;
+    padding: 15px 30px;
+    border-radius: 5px;
+    font-size: 18px;
+    pointer-events: none;
+    animation: fadeInOut 2s ease-in-out;
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0; }
+    10%, 90% { opacity: 1; }
+}

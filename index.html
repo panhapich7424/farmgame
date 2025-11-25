@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌾 Farming RPG</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="title-screen" class="screen active">
+            <h1>🌾 Farming RPG</h1>
+            <div class="menu-buttons">
+                <button id="new-game-btn">New Game</button>
+                <button id="continue-btn">Continue</button>
+            </div>
+        </div>
+        
+        <div id="game-screen" class="screen">
+            <div id="hud">
+                <div class="hud-row">
+                    <span id="time-display">6:00 AM</span>
+                    <span id="day-display">Spring 1</span>
+                    <span id="weather-display">☀️ Sunny</span>
+                </div>
+                <div class="hud-row">
+                    <span id="money-display">💰 500G</span>
+                    <span id="stamina-display">⚡ 100/100</span>
+                    <span id="equipped-tool">🖐️ Hand</span>
+                </div>
+            </div>
+            
+            <canvas id="game-canvas" width="800" height="600"></canvas>
+            
+            <div id="ui-overlay"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/inventory.js"></script>
+    <script src="js/time.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/farming.js"></script>
+    <script src="js/npc.js"></script>
+    <script src="js/dialogue.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/save.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

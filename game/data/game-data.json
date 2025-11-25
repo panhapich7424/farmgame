@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "gameName": "DemoFarm",
+    "version": "0.1"
+  },
+  "player": {
+    "startX": 400,
+    "startY": 300,
+    "speed": 150,
+    "staminaMax": 100,
+    "animations": ["idle_down", "walk_down", "walk_up", "walk_left", "walk_right"]
+  },
+  "maps": {
+    "farm": {
+      "tileSize": 16,
+      "width": 50,
+      "height": 40,
+      "spawn": {
+        "x": 400,
+        "y": 300
+      }
+    }
+  },
+  "assets": [
+    {
+      "name": "player",
+      "type": "spritesheet",
+      "url": "",
+      "width": 96,
+      "height": 128,
+      "rows": 4,
+      "cols": 3
+    }
+  ],
+  "animations": [
+    {
+      "name": "idle_down",
+      "frames": [
+        {
+          "key": "player",
+          "frameIndex": 0
+        }
+      ],
+      "frameDuration": 0.12,
+      "loop": true
+    },
+    {
+      "name": "walk_down",
+      "frames": [
+        {
+          "key": "player",
+          "frameIndex": 0
+        },
+        {
+          "key": "player",
+          "frameIndex": 1
+        },
+        {
+          "key": "player",
+          "frameIndex": 2
+        }
+      ],
+      "frameDuration": 0.12,
+      "loop": true
+    }
+  ],
+  "crops": {
+    "turnip": {
+      "name": "Turnip",
+      "growthStages": 3,
+      "daysPerStage": [1, 1, 1],
+      "season": ["spring"],
+      "regrow": false,
+      "seedItemId": "seed_turnip",
+      "sellPrice": 90,
+      "sprites": ["", "", ""]
+    },
+    "potato": {
+      "name": "Potato",
+      "growthStages": 3,
+      "daysPerStage": [1, 2, 2],
+      "season": ["spring"],
+      "regrow": false,
+      "seedItemId": "seed_potato",
+      "sellPrice": 120,
+      "sprites": ["", "", ""]
+    },
+    "tomato": {
+      "name": "Tomato",
+      "growthStages": 4,
+      "daysPerStage": [2, 2, 2, 1],
+      "season": ["summer"],
+      "regrow": true,
+      "seedItemId": "seed_tomato",
+      "sellPrice": 150,
+      "sprites": ["", "", "", ""]
+    },
+    "corn": {
+      "name": "Corn",
+      "growthStages": 3,
+      "daysPerStage": [2, 3, 2],
+      "season": ["summer"],
+      "regrow": false,
+      "seedItemId": "seed_corn",
+      "sellPrice": 180,
+      "sprites": ["", "", ""]
+    }
+  },
+  "items": {
+    "seed_turnip": {
+      "name": "Turnip Seeds",
+      "type": "seed",
+      "buyPrice": 30,
+      "sellPrice": 0,
+      "icon": ""
+    },
+    "seed_potato": {
+      "name": "Potato Seeds",
+      "type": "seed",
+      "buyPrice": 50,
+      "sellPrice": 0,
+      "icon": ""
+    },
+    "seed_tomato": {
+      "name": "Tomato Seeds",
+      "type": "seed",
+      "buyPrice": 80,
+      "sellPrice": 0,
+      "icon": ""
+    },
+    "seed_corn": {
+      "name": "Corn Seeds",
+      "type": "seed",
+      "buyPrice": 100,
+      "sellPrice": 0,
+      "icon": ""
+    }
+  },
+  "npcs": {
+    "anna": {
+      "name": "Anna",
+      "emoji": "👩",
+      "portrait": "",
+      "schedule": [
+        {
+          "from": "06:00",
+          "to": "09:00",
+          "map": "home",
+          "x": 100,
+          "y": 200
+        },
+        {
+          "from": "09:00",
+          "to": "17:00",
+          "map": "farm",
+          "x": 600,
+          "y": 150
+        },
+        {
+          "from": "17:00",
+          "to": "24:00",
+          "map": "home",
+          "x": 100,
+          "y": 200
+        }
+      ],
+      "dialogue": {
+        "greeting": ["Hi there! Welcome to my shop!"],
+        "default": ["Lovely day for farming!", "How's your farm coming along?"]
+      },
+      "friendship": 0
+    },
+    "tom": {
+      "name": "Tom",
+      "emoji": "👨",
+      "portrait": "",
+      "schedule": [
+        {
+          "from": "06:00",
+          "to": "12:00",
+          "map": "farm",
+          "x": 300,
+          "y": 400
+        },
+        {
+          "from": "12:00",
+          "to": "18:00",
+          "map": "farm",
+          "x": 500,
+          "y": 400
+        },
+        {
+          "from": "18:00",
+          "to": "24:00",
+          "map": "home",
+          "x": 150,
+          "y": 250
+        }
+      ],
+      "dialogue": {
+        "greeting": ["Hey farmer!"],
+        "default": ["Nice weather today.", "I love working the fields."]
+      },
+      "friendship": 0
+    }
+  },
+  "shops": {
+    "general": {
+      "open": "08:00",
+      "close": "18:00",
+      "items": ["seed_turnip", "seed_potato", "seed_tomato", "seed_corn"]
+    }
+  },
+  "tasks": {
+    "t1": {
+      "title": "Plant 3 Turnips",
+      "type": "deliver_or_grow",
+      "target": "turnip",
+      "amount": 3,
+      "reward": {
+        "money": 300
+      }
+    },
+    "t2": {
+      "title": "Harvest 5 Crops",
+      "type": "deliver_or_grow",
+      "target": "turnip",
+      "amount": 5,
+      "reward": {
+        "money": 500
+      }
+    }
+  }
+}
